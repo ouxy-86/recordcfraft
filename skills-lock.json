@@ -1,0 +1,77 @@
+{
+  "skills": {
+    "21st-ai": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "dab807627cd56683f03a95d922d2ff7654d24489dfab5f9a7fd1fc498b555e00",
+      "installMode": "copy",
+      "skillPath": "skills/21st-ai/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-cli-use": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "042eca7c0b1b3213ab95b7ff040998ade60e6eecaa4413a3347b0347e270b70d",
+      "installMode": "copy",
+      "skillPath": "skills/21st-cli-use/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-design-sync": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "a11b0bc20e4c0b0b87c2780a0e4f89517f217ac542b77157aa8e36216f1aa270",
+      "installMode": "copy",
+      "skillPath": "skills/21st-design-sync/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-registry": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "b0a725aa96c1d40f45c2b0ef4f2d56acaac17faadc91ffe4cf4519025b595c7c",
+      "installMode": "copy",
+      "skillPath": "skills/21st-registry/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-build": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "ff9971d925c7b630ed8387c30fbc173b4eb9d32a5bcf4d42dfd446204eeadddd",
+      "installMode": "copy",
+      "skillPath": "skills/21st-ui-build/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-explore": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "1807738c152196637e970888237a6275d9bee05c1c02488c01c0c2d653524556",
+      "installMode": "copy",
+      "skillPath": "skills/21st-ui-explore/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-reference": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "77f678fd3bbe9fad7974440c7f2ef79dd06c21190a73bd1026f6d378a6c25186",
+      "installMode": "copy",
+      "skillPath": "skills/21st-ui-reference/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-ui-review": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "61b0c6c12ddbd9de90ec72e664ca6c2ebbc33e7de9dd57242c6a18979d256ecf",
+      "installMode": "copy",
+      "skillPath": "skills/21st-ui-review/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    },
+    "21st-video": {
+      "commit": "52e87d817408de4b3cac50e75430cf949ffe06ca",
+      "computedHash": "52af380739ee682ff7e574911cb1f712369ae413fda9c717130e345224bd58e4",
+      "installMode": "copy",
+      "skillPath": "skills/21st-video/SKILL.md",
+      "source": "21st-dev/skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

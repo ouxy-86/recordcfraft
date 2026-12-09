@@ -1,0 +1,36 @@
+﻿# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Local attachments
+.cloud-attachments/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Reference template - keep locally
+/teal-treasury-landing/

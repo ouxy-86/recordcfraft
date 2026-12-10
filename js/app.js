@@ -166,6 +166,11 @@ export function mountProfile(container, { name, email, placement = "up" }) {
         <button type="button" class="profile-panel__item" role="menuitem" data-account>
           ${icon("settings")}<span class="menu-option__text" data-i18n="sidebar.accountSettings">${t("sidebar.accountSettings")}</span>
         </button>
+                <a class="profile-panel__item" role="menuitem" href="plan-billing.html">
+          ${icon("credit-card")}
+          <span class="menu-option__text">Plan &amp; Billing</span>
+          <span class="profile-panel__badge">New</span>
+        </a>
         <a class="profile-panel__item" role="menuitem" href="login.html" data-logout>
           ${icon("log-out")}<span class="menu-option__text" data-i18n="sidebar.logout">${t("sidebar.logout")}</span>
         </a>

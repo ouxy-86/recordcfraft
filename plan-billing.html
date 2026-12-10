@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plan &amp; Billing — recordcfraft</title>
+  <meta name="theme-color" content="#f5f3eb" />
+  <script>
+    try {
+      if (localStorage.getItem("rc-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/plan-billing.css" />
+  <script src="js/theme.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <!-- Shared application shell: dashboard.js should populate the sidebar, drawer and profile controls. -->
+    <aside class="sidebar" data-sidebar aria-label="Sidebar"></aside>
+    <div class="drawer" data-drawer hidden></div>
+
+    <div class="app__main">
+      <header class="mobile-header" data-mobile-header>
+        <button class="icon-btn" type="button" data-open-menu aria-expanded="false" aria-label="Buka menu">
+          <i data-icon="menu"></i>
+        </button>
+        <a class="sidebar__brand" href="dashboard.html">
+          <span class="brand__mark"><i data-icon="audio-lines"></i></span>
+          recordcfraft
+        </a>
+        <span class="mobile-header__spacer"></span>
+        <span data-prefs-slot></span>
+        <span data-profile-slot></span>
+      </header>
+
+      <main class="content" id="konten">
+        <div class="billing-page">
+          <div class="billing-page__topline">
+            <nav class="billing-breadcrumb" aria-label="Breadcrumb">
+              <a href="dashboard.html" data-billing-i18n="breadcrumb.dashboard">Dashboard</a>
+              <i data-icon="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page" data-billing-i18n="breadcrumb.current">Plan &amp; Billing</span>
+            </nav>
+            <a class="btn btn--ghost btn--sm billing-back" href="dashboard.html">
+              <i data-icon="arrow-left" aria-hidden="true"></i>
+              <span data-billing-i18n="actions.backDashboard">Kembali ke dashboard</span>
+            </a>
+          </div>
+
+          <header class="billing-heading">
+            <div>
+              <p class="billing-eyebrow" data-billing-i18n="page.eyebrow">ACCOUNT</p>
+              <h1 data-billing-i18n="page.title">Plan &amp; Billing</h1>
+              <p class="billing-heading__copy" data-billing-i18n="page.description">
+                Kelola paket, penggunaan, dan informasi penagihan akun Anda.
+              </p>
+            </div>
+            <span class="billing-status billing-status--muted">
+              <span class="billing-status__dot"></span>
+              <span data-billing-i18n="status.notConfigured">Billing belum dikonfigurasi</span>
+            </span>
+          </header>
+
+          <section class="billing-plan-grid" aria-labelledby="current-plan-title">
+            <article class="billing-card billing-current-plan">
+              <div class="billing-card__top">
+                <div class="billing-icon billing-icon--primary"><i data-icon="layers"></i></div>
+                <span class="billing-label" data-billing-i18n="plan.currentLabel">PAKET SAAT INI</span>
+              </div>
+              <h2 id="current-plan-title" data-billing-i18n="plan.notConfigured">Belum ada paket aktif</h2>
+              <p data-billing-i18n="plan.notConfiguredDescription">
+                Detail paket akan ditampilkan di sini setelah sistem langganan dikonfigurasi.
+              </p>
+              <div class="billing-divider"></div>
+              <div class="billing-detail-row">
+                <span data-billing-i18n="plan.billingCycle">Siklus penagihan</span>
+                <strong data-billing-i18n="common.notAvailable">Belum tersedia</strong>
+              </div>
+              <div class="billing-detail-row">
+                <span data-billing-i18n="plan.nextBilling">Tagihan berikutnya</span>
+                <strong data-billing-i18n="common.notAvailable">Belum tersedia</strong>
+              </div>
+              <div class="billing-card__actions">
+                <button class="btn btn--primary" type="button" disabled aria-disabled="true" title="Billing belum dikonfigurasi">
+                  <span data-billing-i18n="actions.changePlan">Ubah paket</span>
+                  <i data-icon="arrow-up-right"></i>
+                </button>
+                <span class="billing-hint" data-billing-i18n="plan.actionsUnavailable">Tersedia setelah billing diaktifkan.</span>
+              </div>
+            </article>
+
+            <article class="billing-card billing-account-card">
+              <div class="billing-card__top">
+                <div class="billing-icon"><i data-icon="user-round"></i></div>
+                <span class="billing-label" data-billing-i18n="account.title">AKUN</span>
+              </div>
+              <h2 data-billing-i18n="account.billingDetails">Informasi akun</h2>
+              <p data-billing-i18n="account.description">Informasi akun yang digunakan untuk pengelolaan layanan.</p>
+              <div class="billing-account-detail">
+                <span class="billing-account-avatar"><i data-icon="user-round"></i></span>
+                <div class="billing-account-detail__text">
+                  <strong data-account-name>Pengguna</strong>
+                  <span data-account-email>—</span>
+                </div>
+              </div>
+              <a class="billing-text-link" href="account-settings.html">
+                <span data-billing-i18n="account.manage">Kelola pengaturan akun</span>
+                <i data-icon="arrow-up-right"></i>
+              </a>
+            </article>
+          </section>
+
+          <section class="billing-section" aria-labelledby="usage-title">
+            <div class="billing-section__heading">
+              <div>
+                <p class="billing-eyebrow" data-billing-i18n="usage.eyebrow">ACTIVITY</p>
+                <h2 id="usage-title" data-billing-i18n="usage.title">Ringkasan penggunaan</h2>
+                <p data-billing-i18n="usage.description">Pantau penggunaan layanan pada akun Anda.</p>
+              </div>
+            </div>
+            <div class="billing-usage-grid">
+              <article class="billing-card billing-usage-card">
+                <span class="billing-usage-card__icon"><i data-icon="audio-lines"></i></span>
+                <span class="billing-usage-card__label" data-billing-i18n="usage.meetings">Rekaman meeting</span>
+                <strong data-billing-i18n="common.notAvailable">Belum tersedia</strong>
+                <span data-billing-i18n="usage.awaitingIntegration">Menunggu integrasi data penggunaan</span>
+              </article>
+              <article class="billing-card billing-usage-card">
+                <span class="billing-usage-card__icon"><i data-icon="database"></i></span>
+                <span class="billing-usage-card__label" data-billing-i18n="usage.storage">Penyimpanan audio</span>
+                <strong data-billing-i18n="common.notAvailable">Belum tersedia</strong>
+                <span data-billing-i18n="usage.awaitingIntegration">Menunggu integrasi data penggunaan</span>
+              </article>
+              <article class="billing-card billing-usage-card">
+                <span class="billing-usage-card__icon"><i data-icon="sparkles"></i></span>
+                <span class="billing-usage-card__label" data-billing-i18n="usage.aiProcessing">Pemrosesan AI</span>
+                <strong data-billing-i18n="common.notAvailable">Belum tersedia</strong>
+                <span data-billing-i18n="usage.awaitingIntegration">Menunggu integrasi data penggunaan</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="billing-section billing-two-column">
+            <article class="billing-card billing-payment-card" aria-labelledby="payment-title">
+              <div class="billing-card__top">
+                <div class="billing-icon"><i data-icon="credit-card"></i></div>
+                <span class="billing-label" data-billing-i18n="payment.eyebrow">PAYMENT</span>
+              </div>
+              <h2 id="payment-title" data-billing-i18n="payment.title">Metode pembayaran</h2>
+              <p data-billing-i18n="payment.description">Metode pembayaran yang tersimpan untuk tagihan akun.</p>
+              <div class="billing-empty-inline">
+                <i data-icon="wallet"></i>
+                <div>
+                  <strong data-billing-i18n="payment.none">Belum ada metode pembayaran</strong>
+                  <span data-billing-i18n="payment.noneDescription">Metode pembayaran akan muncul setelah penyedia pembayaran dihubungkan.</span>
+                </div>
+              </div>
+              <button class="btn btn--secondary" type="button" disabled aria-disabled="true">
+                <i data-icon="plus"></i>
+                <span data-billing-i18n="payment.add">Tambah metode pembayaran</span>
+              </button>
+            </article>
+
+            <article class="billing-card billing-payment-card" aria-labelledby="plans-title">
+              <div class="billing-card__top">
+                <div class="billing-icon"><i data-icon="package"></i></div>
+                <span class="billing-label" data-billing-i18n="plans.eyebrow">SUBSCRIPTION</span>
+              </div>
+              <h2 id="plans-title" data-billing-i18n="plans.title">Pilihan paket</h2>
+              <p data-billing-i18n="plans.description">Informasi paket dan harga akan tersedia setelah katalog paket ditetapkan.</p>
+              <div class="billing-empty-inline">
+                <i data-icon="layers-3"></i>
+                <div>
+                  <strong data-billing-i18n="plans.none">Katalog paket belum tersedia</strong>
+                  <span data-billing-i18n="plans.noneDescription">Belum ada harga atau batas penggunaan yang ditampilkan.</span>
+                </div>
+              </div>
+              <span class="billing-hint" data-billing-i18n="plans.adminNote">Paket akan ditampilkan setelah konfigurasi produk selesai.</span>
+            </article>
+          </section>
+
+          <section class="billing-section" aria-labelledby="history-title">
+            <div class="billing-section__heading billing-section__heading--row">
+              <div>
+                <p class="billing-eyebrow" data-billing-i18n="history.eyebrow">RECORDS</p>
+                <h2 id="history-title" data-billing-i18n="history.title">Riwayat tagihan</h2>
+                <p data-billing-i18n="history.description">Lihat transaksi dan invoice akun Anda.</p>
+              </div>
+              <button class="btn btn--ghost btn--sm" type="button" disabled aria-disabled="true">
+                <i data-icon="download"></i>
+                <span data-billing-i18n="history.downloadAll">Unduh semua invoice</span>
+              </button>
+            </div>
+            <div class="billing-card billing-history-card">
+              <div class="billing-empty-state">
+                <span class="billing-empty-state__icon"><i data-icon="receipt-text"></i></span>
+                <h3 data-billing-i18n="history.emptyTitle">Belum ada riwayat tagihan</h3>
+                <p data-billing-i18n="history.emptyDescription">Riwayat transaksi dan invoice akan muncul di sini setelah sistem billing aktif.</p>
+              </div>
+            </div>
+          </section>
+
+          <p class="billing-footnote">
+            <i data-icon="info"></i>
+            <span data-billing-i18n="footer.note">Halaman ini menampilkan status antarmuka. Informasi pembayaran, paket, dan penggunaan belum terhubung ke layanan billing.</span>
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared shell + page-specific behavior. Keep dashboard.js consistent with dashboard.html. -->
+  <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="js/plan-billing.js"></script>
+</body>
+</html>

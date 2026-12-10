@@ -1,0 +1,316 @@
+/* Responsive layout for the vanilla build. */
+
+@media (max-width: 400px) {
+  .t-row__meta {
+    width: 74px;
+  }
+  .audio-range {
+    min-width: 60px;
+  }
+  .tab {
+    padding-inline: 10px;
+    font-size: 12.5px;
+  }
+  .speed-btn {
+    padding-inline: 4px;
+  }
+}
+
+@media (min-width: 480px) {
+  .upload__head {
+    text-align: left;
+  }
+  .upload__privacy {
+    text-align: left;
+  }
+  .nav-signin {
+    display: block;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-stage {
+    padding-inline: 24px;
+    margin-top: 64px;
+  }
+  .hero-badges {
+    display: flex;
+  }
+  .resources-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .summary-view,
+  .actions-view {
+    padding-inline: 32px;
+  }
+  .transcript-view {
+    padding-inline: 32px;
+  }
+  .note__header {
+    padding-inline: 24px;
+  }
+  .note__meta .open-count {
+    display: flex;
+  }
+  .audio-time {
+    display: block;
+  }
+  .audio-duration .long {
+    display: inline;
+  }
+  .audio-skip {
+    display: flex;
+  }
+  .audio-bar {
+    gap: 12px;
+  }
+  .drag-hint {
+    display: flex;
+  }
+  .action-item {
+    padding-inline: 12px;
+  }
+  .cta {
+    padding-inline: 48px;
+    padding-block: 80px;
+  }
+  .dialog__body {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .nav-mobile {
+    display: none !important;
+  }
+  .preview__sidebar {
+    display: flex;
+  }
+  .hero h1 {
+    margin-top: 24px;
+  }
+  .hero__actions {
+    margin-top: 32px;
+  }
+  .section {
+    padding-block: 80px;
+  }
+  .section--tight {
+    padding-block: 0;
+  }
+  .split {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px;
+  }
+  .feature-row {
+    gap: 48px;
+    padding-block: 64px;
+  }
+  .artefact {
+    gap: 24px;
+    padding-block: 28px;
+  }
+  .footer-grid {
+    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .t-row {
+    gap: 16px;
+  }
+  .mindmap-view {
+    height: calc(100dvh - 220px);
+  }
+  .note__top {
+    top: 56px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-device {
+    transform-origin: bottom center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    display: block;
+  }
+  .mobile-header {
+    display: none;
+  }
+  .drawer {
+    display: none !important;
+  }
+  .app__main {
+    padding-left: 260px;
+  }
+  .upload {
+    min-height: 100dvh;
+    padding-inline: 32px;
+  }
+  .note {
+    min-height: 100dvh;
+  }
+  .note__top {
+    top: 0;
+  }
+  .processing {
+    min-height: 100dvh;
+  }
+  .not-found {
+    min-height: 100dvh;
+  }
+  .tab-panel {
+    padding-bottom: 0;
+  }
+  .workflow {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 80px;
+  }
+  .workflow__aside {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+  .feature-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+    padding-block: 64px;
+  }
+  .feature-row.is-flipped .feature-row__copy {
+    order: 2;
+  }
+  .feature-row.is-flipped .feature-row__art {
+    order: 1;
+  }
+  .resource-card {
+    padding: 20px;
+  }
+  .section-head h2 {
+    margin-top: 16px;
+  }
+  .preview__tab {
+    font-size: 10.5px;
+  }
+  .auth__card {
+    padding: 32px;
+  }
+  .auth__prefs {
+    right: 24px;
+    top: 24px;
+  }
+  .summary-view {
+    padding-block: 32px;
+  }
+  .note__header {
+    padding-inline: 24px;
+  }
+  .audio-bar {
+    padding-inline: 24px;
+  }
+  .cta {
+    padding-block: 80px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .preferences-btn .label {
+    display: none;
+  }
+}
+
+@media (max-width: 519px) {
+  .nav-cta {
+    display: none;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-glow {
+    top: 220px;
+    height: 420px;
+  }
+  .grid-field {
+    height: 420px;
+  }
+  .cta {
+    border-radius: 32px;
+  }
+  .footer-wordmark p {
+    letter-spacing: -0.04em;
+  }
+}
+
+@media (min-width: 1100px) {
+  .float-card-wrap {
+    display: block;
+  }
+}
+
+@media (min-width: 1280px) {
+  .float-card-wrap--a {
+    right: -2px;
+  }
+  .float-card-wrap--b {
+    left: -26px;
+  }
+  .hero-badges {
+    gap: 32px;
+  }
+}
+
+/* Very small screens: keep the player usable. */
+@media (max-width: 359px) {
+  .speed-group {
+    display: none;
+  }
+  .wrap {
+    padding-inline: 18px;
+  }
+  .audio-duration {
+    display: none;
+  }
+}
+
+/* Print: hide chrome, keep the note readable. */
+@media print {
+  .sidebar,
+  .mobile-header,
+  .drawer,
+  .note__actions,
+  .audio-bar,
+  .tabs-wrap,
+  .back-to-top,
+  .site-nav,
+  .site-footer {
+    display: none !important;
+  }
+  .app__main {
+    padding-left: 0;
+  }
+  .note__top {
+    position: static;
+  }
+}

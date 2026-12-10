@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unggah rekaman — recordcfraft</title>
+  <meta name="theme-color" content="#f5f3eb" />
+  <script>
+    try {
+      if (localStorage.getItem("rc-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="js/theme.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten" data-i18n="common.skipToContent">Lewati ke konten</a>
+
+  <div class="app">
+    <aside class="sidebar" data-sidebar aria-label="Sidebar"></aside>
+    <div class="drawer" data-drawer hidden></div>
+
+    <div class="app__main">
+      <header class="mobile-header" data-mobile-header>
+        <button class="icon-btn" type="button" data-open-menu aria-expanded="false"
+          aria-label="Buka menu" data-i18n-attr="aria-label:common.openMenu">
+          <i data-icon="menu"></i>
+        </button>
+        <a class="sidebar__brand" href="dashboard.html">
+          <span class="brand__mark"><i data-icon="audio-lines"></i></span>
+          recordcfraft
+        </a>
+        <span class="mobile-header__spacer"></span>
+        <span data-prefs-slot></span>
+        <span data-profile-slot></span>
+      </header>
+
+      <main class="content" id="konten">
+        <section class="upload">
+          <div class="upload__inner">
+            <div class="upload__head">
+              <h1 data-greeting>Halo, ada rapat apa hari ini?</h1>
+              <p data-i18n="upload.subtitle">Unggah rekaman meeting.</p>
+            </div>
+
+            <div data-upload-idle>
+              <div class="dropzone" data-dropzone>
+                <input class="sr-only" type="file" data-file-input
+                  accept=".mp3,.wav,.m4a,.webm,.ogg,audio/*"
+                  aria-label="Pilih rekaman audio" />
+                <div class="dropzone__inner">
+                  <span class="dropzone__icon"><i data-icon="upload"></i></span>
+                  <h2 data-i18n="upload.dropTitle">Seret dan letakkan audio meeting di sini</h2>
+                  <p>
+                    <span data-i18n="upload.or">atau</span>
+                    <button class="link" type="button" data-browse data-i18n="upload.browseFiles">Pilih File</button>
+                    <span data-i18n="upload.fromDevice">dari perangkat Anda</span>
+                  </p>
+                  <p class="dropzone__formats tabular" data-i18n="upload.formatsLine">MP3, WAV, M4A, WEBM, OGG · Maks. 50MB</p>
+                </div>
+              </div>
+
+              <div class="alert" data-upload-error role="alert" hidden>
+                <i data-icon="info"></i><span data-error-text></span>
+              </div>
+            </div>
+
+            <div class="upload-card" data-upload-progress hidden>
+              <div class="upload-card__head">
+                <span class="upload-card__icon"><i data-icon="file-audio"></i></span>
+                <div style="min-width:0;flex:1">
+                  <p class="upload-card__name" data-file-name>meeting.mp3</p>
+                  <p class="upload-card__meta tabular" data-file-meta>0MB · 0%</p>
+                </div>
+                <button class="icon-btn" type="button" data-cancel-upload
+                  aria-label="Batalkan unggahan" data-i18n-attr="aria-label:upload.cancelUpload">
+                  <i data-icon="x"></i>
+                </button>
+              </div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                aria-valuenow="0" data-progressbar aria-label="Progres unggahan"
+                data-i18n-attr="aria-label:upload.progressLabel">
+                <span data-progress-fill style="width:0%"></span>
+              </div>
+              <div class="upload-card__foot">
+                <p class="upload-card__status" data-upload-status></p>
+                <button class="btn btn--ghost btn--sm" type="button" data-cancel-upload data-i18n="common.cancel">Batal</button>
+              </div>
+            </div>
+
+            <p class="upload__privacy" data-i18n="upload.privacyNote">Rekaman disimpan privat.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

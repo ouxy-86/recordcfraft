@@ -1,0 +1,210 @@
+/* ---------------------------------------------------------------
+   Motion. GSAP + ScrollTrigger drive the scroll-linked parts;
+   CSS keyframes cover the independent loops and micro states.
+   Every scroll animation is reversible and honours reduced motion.
+   --------------------------------------------------------------- */
+
+@keyframes rc-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes rc-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes rc-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rc-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rc-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes rc-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(1.2deg);
+  }
+}
+
+.panel-in {
+  animation: rc-fade 180ms ease-out both;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--surface) 60%, transparent),
+    transparent
+  );
+  animation: rc-shimmer 1.6s infinite;
+}
+
+/* ---------- word rise ---------- */
+.words .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  vertical-align: top;
+}
+.words .word + .word {
+  margin-left: 0.22em;
+}
+.words .word > span {
+  display: inline-block;
+  will-change: transform;
+}
+/* The default state stays visible, so the heading never disappears when
+   JavaScript cannot run. The entrance plays as an animation on entry. */
+.js-motion .words.is-inview .word > span {
+  animation: rc-word-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.words.is-inview .word:nth-child(1) > span { animation-delay: 0s; }
+.words.is-inview .word:nth-child(2) > span { animation-delay: 0.06s; }
+.words.is-inview .word:nth-child(3) > span { animation-delay: 0.12s; }
+.words.is-inview .word:nth-child(4) > span { animation-delay: 0.18s; }
+.words.is-inview .word:nth-child(5) > span { animation-delay: 0.24s; }
+.words.is-inview .word:nth-child(6) > span { animation-delay: 0.3s; }
+.words.is-inview .word:nth-child(7) > span { animation-delay: 0.36s; }
+.words.is-inview .word:nth-child(8) > span { animation-delay: 0.42s; }
+.words.is-inview .word:nth-child(9) > span { animation-delay: 0.48s; }
+.words.is-inview .word:nth-child(10) > span { animation-delay: 0.54s; }
+
+@keyframes rc-word-rise {
+  from {
+    transform: translateY(118%) rotate(2deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* ---------- reveal ---------- */
+/* Elements stay visible by default; the class only plays the entrance. */
+.js-motion .reveal.is-inview {
+  animation: rc-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rc-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GSAP sets the scroll-linked values inline; these are the safe defaults. */
+.js-gsap .hero-device__tilt {
+  transform: perspective(1800px) rotateX(12deg) scale(0.96);
+  will-change: transform;
+}
+.js-gsap .cta {
+  will-change: transform, border-radius;
+}
+.js-gsap .float-card-wrap {
+  will-change: transform;
+}
+
+/* ---------- floating cards ---------- */
+.float-card-wrap--a .float-card__motion {
+  animation: rc-float-a 4.5s ease-in-out infinite;
+}
+.float-card-wrap--b .float-card__motion {
+  animation: rc-float-b 5.2s ease-in-out 0.8s infinite;
+}
+.no-motion .float-card__motion {
+  animation: none;
+}
+
+/* ---------- dashboard ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .note-item,
+  .tab,
+  .action-item,
+  .t-row,
+  .btn,
+  .nav-cta {
+    transition-duration: 0.15s;
+  }
+  .drawer__panel {
+    will-change: transform;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js-motion .reveal,
+  .js-motion .words .word > span {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .back-to-top {
+    transition: none;
+  }
+}

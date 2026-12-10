@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk — recordcfraft</title>
+  <meta name="theme-color" content="#f5f3eb" />
+  <script>
+    try {
+      if (localStorage.getItem("rc-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="js/theme.js" type="module"></script>
+</head>
+<body>
+  <main class="auth">
+    <span class="grid-field" aria-hidden="true" style="height:420px"></span>
+
+    <div class="auth__prefs" data-prefs-slot></div>
+
+    <div class="auth__inner">
+      <div class="auth__brand">
+        <span class="brand__mark"><i data-icon="audio-lines"></i></span>
+        <span class="auth__brand-name">recordcfraft</span>
+      </div>
+
+      <div class="auth__card">
+        <div class="stepper" aria-hidden="true">
+          <span class="is-on" data-step-dot="1"></span>
+          <span data-step-dot="2"></span>
+          <span data-step-dot="3"></span>
+        </div>
+
+        <!-- step 1: email -->
+        <form data-stage="email" novalidate>
+          <h1 class="auth__title" data-i18n="login.emailStageTitle">Masuk ke workspace</h1>
+          <p class="auth__hint" data-i18n="login.emailStageHint">Gunakan email apa saja. Kode 6 digit apa saja diterima.</p>
+
+          <div class="field">
+            <label for="email" data-i18n="login.emailLabel">Email</label>
+            <div class="input-wrap">
+              <i data-icon="mail"></i>
+              <input class="input" id="email" name="email" type="email" inputmode="email"
+                autocomplete="email" data-i18n-attr="placeholder:login.emailPlaceholder"
+                placeholder="nama@perusahaan.com" aria-describedby="email-error" />
+            </div>
+            <p class="form-error" id="email-error" role="alert" hidden></p>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" style="margin-top:20px">
+            <span data-email-submit data-i18n="login.sendLink">Kirim tautan</span>
+            <i data-icon="arrow-right"></i>
+          </button>
+
+          <p class="demo-note" data-i18n="login.demoNote">Mode demo lokal.</p>
+        </form>
+
+        <!-- step 2: code -->
+        <form data-stage="code" novalidate hidden>
+          <h1 class="auth__title" data-i18n="login.codeStageTitle">Masukkan kode</h1>
+          <p class="auth__hint" data-code-hint>Masuk sebagai email.</p>
+
+          <button class="auth__switch" type="button" data-change-email>
+            <i data-icon="arrow-left"></i><span data-i18n="login.changeEmail">Ubah email</span>
+          </button>
+
+          <fieldset class="field">
+            <legend data-i18n="login.codeLabel">Kode 6 digit</legend>
+            <div class="otp">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1" data-otp />
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 2" data-otp />
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 3" data-otp />
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 4" data-otp />
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 5" data-otp />
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 6" data-otp />
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="otp-error" role="alert" hidden></p>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" style="margin-top:20px" data-i18n="login.continue">Lanjut</button>
+
+          <div class="auth__row">
+            <span data-i18n="login.demoHint">Mode demo: kode apa saja diterima.</span>
+            <span class="tabular" data-countdown>42s</span>
+          </div>
+        </form>
+
+        <!-- step 3: name -->
+        <form data-stage="name" novalidate hidden>
+          <h1 class="auth__title" data-i18n="login.nameStageTitle">Siapa nama Anda?</h1>
+          <p class="auth__hint" data-i18n="login.nameStageHint">Nama ini muncul di sapaan workspace Anda.</p>
+
+          <div class="field">
+            <label for="name" data-i18n="login.nameLabel">Nama pengguna</label>
+            <div class="input-wrap">
+              <i data-icon="user"></i>
+              <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="40"
+                data-i18n-attr="placeholder:login.namePlaceholder" placeholder="Misalnya Andi"
+                aria-describedby="name-hint" />
+            </div>
+            <p class="form-hint" id="name-hint"></p>
+            <p class="form-error" id="name-error" role="alert" hidden></p>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--block" type="submit" style="margin-top:20px">
+            <span data-name-submit data-i18n="login.enterWorkspace">Masuk ke workspace</span>
+          </button>
+
+          <button class="auth__back" type="button" data-back-code>
+            <i data-icon="arrow-left"></i><span data-i18n="login.backToCode">Kembali ke kode</span>
+          </button>
+        </form>
+      </div>
+
+      <p class="auth__foot">
+        <a href="index.html" data-i18n="common.backToHome">Kembali ke halaman utama</a>
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

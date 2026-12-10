@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>recordcfraft</title>
+  <meta name="theme-color" content="#f5f3eb" />
+  <script>
+    try {
+      if (localStorage.getItem("rc-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="js/theme.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten" data-i18n="common.skipToContent">Lewati ke konten</a>
+
+  <div class="app">
+    <aside class="sidebar" data-sidebar aria-label="Sidebar"></aside>
+    <div class="drawer" data-drawer hidden></div>
+
+    <div class="app__main">
+      <header class="mobile-header" data-mobile-header>
+        <button class="icon-btn" type="button" data-open-menu aria-expanded="false"
+          aria-label="Buka menu" data-i18n-attr="aria-label:common.openMenu">
+          <i data-icon="menu"></i>
+        </button>
+        <a class="sidebar__brand" href="dashboard.html">
+          <span class="brand__mark"><i data-icon="audio-lines"></i></span>
+          recordcfraft
+        </a>
+        <span class="mobile-header__spacer"></span>
+        <span data-prefs-slot></span>
+        <span data-profile-slot></span>
+      </header>
+
+      <main class="content" id="konten" data-note-root>
+        <p class="empty-state">…</p>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" data-delete-dialog aria-labelledby="delete-title">
+    <div class="dialog__body">
+      <h2 id="delete-title" data-i18n="deleteDialog.title">Hapus catatan?</h2>
+      <p data-delete-message></p>
+      <div class="dialog__actions">
+        <button class="btn btn--secondary" type="button" data-delete-cancel data-i18n="common.cancel">Batal</button>
+        <button class="btn btn--danger" type="button" data-delete-confirm></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/note.js"></script>
+</body>
+</html>

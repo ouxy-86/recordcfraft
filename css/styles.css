@@ -2492,6 +2492,12 @@ svg {
   flex-direction: column;
   gap: 2px;
 }
+.notes-group + .notes-group {
+  margin-top: 16px;
+}
+.notes-list__item {
+  position: relative;
+}
 .note-item {
   position: relative;
   display: flex;
@@ -2499,7 +2505,7 @@ svg {
   gap: 4px;
   border: 1px solid transparent;
   border-radius: 8px;
-  padding: 8px 10px;
+  padding: 8px 42px 8px 10px;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .note-item:hover {
@@ -2543,6 +2549,45 @@ svg {
   gap: 4px;
   font-size: 11px;
   color: var(--muted-foreground);
+}
+.note-pin {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  z-index: 2;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  opacity: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.notes-list__item:hover .note-pin,
+.notes-list__item:focus-within .note-pin,
+.note-pin.is-pinned {
+  opacity: 1;
+}
+.note-pin.is-pinned {
+  color: var(--accent);
+}
+.note-pin:hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+.note-pin:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  opacity: 1;
+}
+.note-pin .icon {
+  width: 14px;
+  height: 14px;
 }
 .notes-empty {
   padding: 24px 4px;

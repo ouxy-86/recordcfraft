@@ -280,11 +280,25 @@ function readNotes() {
     const raw = localStorage.getItem(NOTES_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed)) {
+        return parsed.map((note) => ({
+          ...note,
+          is_pinned: note.is_pinned === true,
+          pinned_at:
+            note.is_pinned === true && typeof note.pinned_at === "string"
+              ? note.pinned_at
+              : null,
+        }));
+      }
     }
   } catch {}
-  writeNotes(seedNotes);
-  return JSON.parse(JSON.stringify(seedNotes));
+  const notes = seedNotes.map((note) => ({
+    ...note,
+    is_pinned: false,
+    pinned_at: null,
+  }));
+  writeNotes(notes);
+  return notes;
 }
 
 function writeNotes(notes) {
@@ -314,6 +328,24 @@ export function updateNote(id, patch) {
   return notes[index];
 }
 
+export function setNotePinned(id, isPinned) {
+  if (typeof isPinned !== "boolean") {
+    throw new TypeError("Note pin state must be a boolean.");
+  }
+
+  const notes = readNotes();
+  const index = notes.findIndex((note) => note.id === id);
+  if (index < 0) return null;
+
+  notes[index] = {
+    ...notes[index],
+    is_pinned: isPinned,
+    pinned_at: isPinned ? new Date().toISOString() : null,
+  };
+  localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  return notes[index];
+}
+
 export function deleteNote(id) {
   writeNotes(readNotes().filter((note) => note.id !== id));
 }
@@ -340,6 +372,8 @@ export function createNoteFromFile(file) {
     created_at: new Date().toISOString(),
     duration_seconds: 0,
     status: "uploading",
+    is_pinned: false,
+    pinned_at: null,
     transcript: null,
     summary: null,
     mind_map: null,

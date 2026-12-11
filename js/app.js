@@ -14,7 +14,7 @@ import {
   t,
 } from "./i18n.js";
 import { onThemeChange, setTheme, theme } from "./theme.js";
-import { getNotes, signOut } from "./api.js";
+import { getNotes, setNotePinned, signOut } from "./api.js";
 
 applyInitialLocale();
 
@@ -286,17 +286,28 @@ function statusBadge(status) {
 
 function notesListMarkup(activeId) {
   const notes = getNotes();
-  if (notes.length === 0) return `<p class="notes-empty" data-i18n="sidebar.empty">${t("sidebar.empty")}</p>`;
-  return `<ul class="notes-list">${notes
+  const pinnedNotes = notes
+    .filter((note) => note.is_pinned)
+    .sort(
+      (a, b) =>
+        (Date.parse(b.pinned_at || "") || 0) -
+          (Date.parse(a.pinned_at || "") || 0) ||
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+  const regularNotes = notes.filter((note) => !note.is_pinned);
+
+  const noteItemsMarkup = (items) => `<ul class="notes-list">${items
     .map((note) => {
       const active = note.id === activeId;
+      const pinLabelKey = note.is_pinned ? "sidebar.unpinNote" : "sidebar.pinNote";
+      const pinLabel = t(pinLabelKey);
       const meta = [`<span>${formatRelative(note.created_at)}</span>`];
       if (note.duration_seconds > 0) {
         meta.push(
           `<span aria-hidden="true">·</span><span>${formatDuration(note.duration_seconds)}</span>`,
         );
       }
-      return `<li>
+      return `<li class="notes-list__item">
         <a class="note-item${active ? " is-active" : ""}" href="note.html?id=${encodeURIComponent(
           note.id,
         )}" ${active ? 'aria-current="page"' : ""}>
@@ -306,9 +317,38 @@ function notesListMarkup(activeId) {
           </span>
           <span class="note-item__meta tabular">${meta.join("")}</span>
         </a>
+        <button class="note-pin${note.is_pinned ? " is-pinned" : ""}" type="button"
+          data-pin-note data-note-id="${escapeHtml(note.id)}"
+          aria-pressed="${note.is_pinned}" aria-label="${escapeHtml(pinLabel)}"
+          title="${escapeHtml(pinLabel)}"
+          data-i18n-attr="aria-label:${pinLabelKey};title:${pinLabelKey}">
+          ${icon("pin")}
+        </button>
       </li>`;
     })
     .join("")}</ul>`;
+
+  const pinnedSection = pinnedNotes.length
+    ? `<section class="notes-group">
+        <div class="notes-group__head">
+          <h2 data-i18n="sidebar.pinned">${t("sidebar.pinned")}</h2>
+        </div>
+        ${noteItemsMarkup(pinnedNotes)}
+      </section>`
+    : "";
+  const emptyState =
+    notes.length === 0
+      ? `<p class="notes-empty" data-i18n="sidebar.empty">${t("sidebar.empty")}</p>`
+      : "";
+
+  return `${pinnedSection}
+    <section class="notes-group">
+      <div class="notes-group__head">
+        <h2 data-i18n="sidebar.notes">${t("sidebar.notes")}</h2>
+        <span class="tabular">${regularNotes.length}</span>
+      </div>
+      ${regularNotes.length ? noteItemsMarkup(regularNotes) : emptyState}
+    </section>`;
 }
 
 function brandMarkup() {
@@ -327,10 +367,6 @@ function shellBodyMarkup(activeId) {
     </div>
     <div class="sidebar__scroll">
       <nav aria-label="${t("sidebar.notesList")}">
-        <div class="notes-group__head">
-          <h2 data-i18n="sidebar.notes">${t("sidebar.notes")}</h2>
-          <span class="tabular">${getNotes().length}</span>
-        </div>
         ${notesListMarkup(activeId)}
       </nav>
     </div>
@@ -413,6 +449,25 @@ function setDrawer(open) {
 }
 
 document.addEventListener("click", (event) => {
+  const pinButton = event.target.closest("[data-pin-note]");
+  if (pinButton) {
+    event.preventDefault();
+    event.stopPropagation();
+    const drawerWasOpen = Boolean(
+      pinButton.closest("[data-drawer]")?.classList.contains("is-open"),
+    );
+    const shouldPin = pinButton.getAttribute("aria-pressed") !== "true";
+    try {
+      const updatedNote = setNotePinned(pinButton.dataset.noteId, shouldPin);
+      if (!updatedNote) throw new Error("The note to pin no longer exists.");
+      refreshShellNotes();
+      if (drawerWasOpen) setDrawer(true);
+    } catch (error) {
+      console.error("Could not update note pin state.", error);
+      toast(t("sidebar.pinFailed"));
+    }
+    return;
+  }
   if (event.target.closest("[data-open-menu]")) {
     setDrawer(true);
     return;

@@ -35,7 +35,11 @@ const dictionaries = {
 
     "sidebar.newNote": "Catatan Baru",
     "sidebar.notes": "Catatan",
+    "sidebar.pinned": "Disematkan",
     "sidebar.notesList": "Daftar catatan",
+    "sidebar.pinNote": "Sematkan catatan",
+    "sidebar.unpinNote": "Lepas sematan",
+    "sidebar.pinFailed": "Sematan catatan tidak dapat diperbarui. Coba lagi.",
     "sidebar.logout": "Keluar",
     "sidebar.profileMenu": "Menu profil",
     "sidebar.accountSettings": "Pengaturan Akun",
@@ -396,7 +400,11 @@ const dictionaries = {
 
     "sidebar.newNote": "New Note",
     "sidebar.notes": "Notes",
+    "sidebar.pinned": "Pinned",
     "sidebar.notesList": "Notes list",
+    "sidebar.pinNote": "Pin note",
+    "sidebar.unpinNote": "Unpin note",
+    "sidebar.pinFailed": "Could not update the note pin. Please try again.",
     "sidebar.logout": "Logout",
     "sidebar.profileMenu": "Profile menu",
     "sidebar.accountSettings": "Account Settings",

@@ -2908,6 +2908,16 @@ svg {
 /* ===============================================================
    UPLOAD VIEW
    =============================================================== */
+.dashboard-page .content {
+  background: url("../assets/dashboard-Background.png") center / cover no-repeat;
+}
+
+.dark .dashboard-page .content {
+  background-image:
+    linear-gradient(rgba(11, 23, 21, 0.58), rgba(11, 23, 21, 0.58)),
+    url("../assets/dashboard-Background.png");
+}
+
 .upload {
   display: flex;
   min-height: calc(100dvh - 56px);

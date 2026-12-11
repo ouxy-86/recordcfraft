@@ -709,7 +709,7 @@ const dictionaries = {
     "landing.footer.gettingStarted": "Getting started",
     "landing.footer.formats": "Recording formats",
     "landing.footer.security": "Security",
-    "landing.footer.builtWith": "Built with HTML, CSS and JavaScript.",
+    "landing.footer.builtWith": "recordcraft.com",
 
     "preview.sidebarNew": "+ New note",
     "preview.sidebarNotes": "Notes",
@@ -738,7 +738,7 @@ export function storedLocale() {
     const value = localStorage.getItem(STORAGE_KEY);
     if (value === "id" || value === "en") return value;
   } catch {}
-  return "id";
+  return "en";
 }
 
 export const locale = { current: storedLocale() };
@@ -754,8 +754,8 @@ export function fill(template, values = {}) {
 }
 
 export function t(key, values) {
-  const dict = dictionaries[locale.current] || dictionaries.id;
-  const value = dict[key] ?? dictionaries.id[key] ?? key;
+  const dict = dictionaries[locale.current] || dictionaries.en;
+  const value = dict[key] ?? dictionaries.en[key] ?? key;
   return values ? fill(value, values) : value;
 }
 

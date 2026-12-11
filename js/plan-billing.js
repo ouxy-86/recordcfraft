@@ -5,6 +5,10 @@
  * - Reads profile identity from common existing DOM/localStorage hints when available.
  */
 
+import { hydrateIcons } from "./icons.js";
+
+hydrateIcons(document);
+
 const billingTranslations = {
   id: {
     "breadcrumb.dashboard": "Dashboard",
